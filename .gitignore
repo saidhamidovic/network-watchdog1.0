@@ -1,0 +1,15 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Runtime Data & Logs
+data/
+*.log
+*.xml
+
+# Python & OS
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,21 @@
+services:
+  watchdog:
+    build: .
+    container_name: watchdog
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - ./data:/data
+      # Mount auth log for SSH monitoring (read-only)
+      - /var/log/auth.log:/var/log/auth.log:ro
+      # Mount fail2ban log for monitoring (read-only)
+      - /var/log/fail2ban.log:/var/log/fail2ban.log:ro
+      # Mount audit log for kernel monitoring (read-only)
+      - /var/log/audit:/var/log/audit:ro
+      # Allow watchdog to write to a custom log for fail2ban to consume
+      - ./data/security_events.log:/var/log/securityguardian.log
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
